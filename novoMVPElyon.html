@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elyon Nexus | Intelligence with a Soul</title>
+    <meta name="description"
+        content="A tecnologia que liberta. O propósito que guia. Soluções personalizadas em Inteligência Artificial.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Nova Paleta Premium de Cores */
+        :root {
+            --bg-dark: #0D0C0F;
+            /* Dark Charcoal - Fundo principal */
+            --surface: #151316;
+            /* Superfície levemente mais clara para cards */
+            --surface-hover: #ff65681a;
+            /* O fundo sutil solicitado */
+            --border: #2A181A;
+            /* Deep Burgundy para bordas */
+            --text-main: #F4F0EA;
+            /* Champagne White para textos */
+            --text-muted: #a8a09b;
+            /* Texto secundário quente */
+            --accent-gold: #c9a84c;
+            /* Dourado solicitado */
+            --radius: 16px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            line-height: 1.1;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        /* Novo Gradiente com o Dourado */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #F4F0EA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.15em;
+            color: var(--accent-gold);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Layout Utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 8rem 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 15px rgba(201, 168, 76, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(201, 168, 76, 0.4);
+            background: #d6b862;
+        }
+
+        .btn-secondary {
+            background: var(--surface-hover);
+            color: var(--accent-gold);
+            border: 1px solid rgba(201, 168, 76, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(201, 168, 76, 0.1);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(13, 12, 15, 0.85);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 32px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Marquee */
+        .marquee-container {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 0;
+            overflow: hidden;
+            display: flex;
+            white-space: nowrap;
+            margin-top: 80px;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-content span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: var(--accent-gold);
+            opacity: 0.7;
+            margin-right: 2rem;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding-top: 4rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, var(--surface-hover) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            margin-bottom: 1.5rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.3rem);
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        /* Hero Carousel */
+        .hero-carousel {
+            position: relative;
+            margin-top: 4rem;
+            width: 100%;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .carousel-track-wrapper {
+            overflow: hidden;
+            border-radius: 0;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .carousel-slide {
+            min-width: 100%;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+            border-radius: 0 !important;
+            margin: 0;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(13, 12, 15, 0.75);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            z-index: 10;
+            backdrop-filter: blur(8px);
+        }
+
+        .carousel-btn:hover {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--bg-dark);
+        }
+
+        .carousel-btn-prev {
+            left: -24px;
+        }
+
+        .carousel-btn-next {
+            right: -24px;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--border);
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .carousel-dot.active {
+            background: var(--accent-gold);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 992px) {
+            .carousel-slide img {
+                height: 280px;
+            }
+
+            .carousel-btn-prev {
+                left: 8px;
+            }
+
+            .carousel-btn-next {
+                right: 8px;
+            }
+        }
+
+        /* Cards & Grids */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 3rem 2rem;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            border-color: var(--accent-gold);
+            background: var(--surface-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(201, 168, 76, 0.05);
+        }
+
+        /* Typography Adjustments */
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .founder-box {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .founder-box img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .philosophy-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .tag {
+            background: var(--surface-hover);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+        }
+
+        /* Values */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .value-card {
+            text-align: center;
+        }
+
+        .value-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            filter: grayscale(80%) brightness(0.8);
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .value-card:hover img {
+            filter: grayscale(0%) brightness(1);
+            border-color: var(--accent-gold);
+        }
+
+        .value-card h3 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        /* Services / Methodology */
+        .service-num {
+            font-family: monospace;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            opacity: 0.8;
+        }
+
+        /* Numbers */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 4rem 0;
+            text-align: center;
+            background: var(--surface-hover);
+        }
+
+        .stat-item h3 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-gold);
+        }
+
+        .stat-item p {
+            color: var(--text-main);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .faq-question:hover {
+            color: var(--accent-gold);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--text-muted);
+        }
+
+        .faq-answer p {
+            padding-bottom: 2rem;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 6rem 2rem;
+            margin-bottom: 4rem;
+            border: 1px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--surface-hover);
+            z-index: 0;
+        }
+
+        .cta-section>* {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+        }
+
+        .footer-col a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+
+            .grid-2,
+            .grid-3,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-images {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .nav-links,
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="https://elyonnexus.shop/logo.png" alt="Elyon Nexus Logo">
+                </a>
+
+                <ul class="nav-links">
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#clientes">Clientes</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+
+                <div class="nav-cta">
+                    <a href="https://wa.me/556181836313?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20um%20or%C3%A7amento!"
+                        target="_blank" class="btn btn-secondary">Orçamento</a>
+                </div>
+
+                <button class="mobile-menu-btn">
+                    <i class="ph ph-list"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <span>AI FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS · AI
+                FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS</span>
+            <span>AI FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS · AI
+                FIRST · ELYON NEXUS · AI FIRST · ELYON NEXUS</span>
+        </div>
+    </div>
+
+    <section class="hero container fade-in">
+        <div>
+            <span class="subtitle">A tecnologia que liberta. O propósito que guia.</span>
+            <h1 class="text-gradient">Soluções personalizadas<br>para escalar seu negócio em tempo recorde.</h1>
+
+            <div class="hero-btns">
+                <a href="https://wa.me/556181836313" target="_blank" class="btn btn-primary">
+                    Fale conosco <i class="ph ph-arrow-right"></i>
+                </a>
+                <a href="#servicos" class="btn btn-secondary">
+                    Nossos serviços
+                </a>
+            </div>
+
+            <div class="hero-carousel">
+                <div class="carousel-track-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide">
+                            <img src="https://i.ibb.co/B224B0P3/elyondashboard.png" alt="Elyon Dashboard">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.ibb.co/gbsLD4mw/re9dashboard.png" alt="RE9 Dashboard">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.ibb.co/sJFJwYyV/cima.webp" alt="Serviço 2">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.ibb.co/zWchrrJY/esquerdo.webp" alt="Serviço 3">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.ibb.co/p6r7R4Vt/direito.webp" alt="Serviço 4">
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="https://i.ibb.co/xq6QXBsd/baixo.webp" alt="Serviço 5">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn carousel-btn-prev" id="carouselPrev" aria-label="Anterior">
+                    <i class="ph ph-arrow-left"></i>
+                </button>
+                <button class="carousel-btn carousel-btn-next" id="carouselNext" aria-label="Próximo">
+                    <i class="ph ph-arrow-right"></i>
+                </button>
+
+                <div class="carousel-dots" id="carouselDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section-padding container fade-in">
+        <div style="text-align: center; margin-bottom: 4rem; max-width: 700px; margin-left: auto; margin-right: auto;">
+            <span class="subtitle">Serviços</span>
+            <h2>Soluções personalizadas</h2>
+            <p style="color: var(--text-muted); margin-top: 1rem;">Antes de qualquer solução, existe uma pergunta: qual
+                é o real problema? É daí que partimos sempre para construir ferramentas que devolvem o seu tempo.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="service-num">01</span>
+                <h3>Seu cliente atendido. Mesmo quando você não está.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Atendimento inteligente via WhatsApp, disponível
+                    24 horas por dia, 7 dias por semana. Com memória de contexto, alma da marca e capacidade de
+                    resolver, encantar e vender sem que você precise estar presente.</p>
+                <div class="service-tags">
+                    <span>WhatsApp</span> | <span>Disponível 24/7</span> | <span>Sem código</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="service-num">02</span>
+                <h3>Mais receita com o que você já tem.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Analisamos o histórico de clientes antigos e
+                    novos, identificamos quem está pronto para voltar e reduzimos o custo de trazer novos. A receita que
+                    você deixa na mesa todos os meses agora capturada.</p>
+                <div class="service-tags">
+                    <span>Automação</span> | <span>Análise de dados</span> | <span>Escalável</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="service-num">03</span>
+                <h3>Uma marca que o tempo não apaga.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem;">Posicionamento, identidade e materiais
+                    construídos com a nossa metodologia. Não para estar na moda, mas para permanecer quando ela passar.
+                    CRM, dashboards. Tudo sob medida.</p>
+                <div class="service-tags">
+                    <span>Branding</span> | <span>Estratégia</span> | <span>Alta performance</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="metodologia" class="container fade-in" style="padding-bottom: 8rem;">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <span class="subtitle">Metodologia</span>
+            <h2>CORPO, ALMA E ESPÍRITO.</h2>
+            <p style="color: var(--text-muted); font-size: 1.2rem; max-width: 600px; margin: 1rem auto 0;">Cuidamos das
+                três dimensões do seu negócio.</p>
+            <p style="color: var(--text-muted);">Porque um negócio verdadeiramente grande não é só lucrativo. É vivo.
+            </p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <span class="service-num">01. CORPO</span>
+                <h3>O que opera, executa e escala.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem; margin-bottom: 2rem;">Os sistemas, a automação, os
+                    agentes. O que trabalha quando você não está. Construído para durar.</p>
+                <div
+                    style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: rgba(201,168,76,0.03);">
+                    <img src="https://i.ibb.co/gb0VhdBg/corpoelyon.png" alt="Corpo - Operação e Escala"
+                        style="width: 100%; height: auto; object-fit: contain; border-radius: 8px; filter: none; margin: 0; display: block;">
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="service-num">02. ALMA</span>
+                <h3>O que orienta cada decisão.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem; margin-bottom: 2rem;">Os princípios, o
+                    posicionamento, a identidade. O filtro que separa o que aceitar do que recusar.</p>
+                <div
+                    style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: rgba(201,168,76,0.03);">
+                    <img src="https://i.ibb.co/d35pX8z/almaelyon.png" alt="Alma - Identidade e Posicionamento"
+                        style="width: 100%; height: auto; object-fit: contain; border-radius: 8px; filter: none; margin: 0; display: block;">
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="service-num">03. ESPÍRITO</span>
+                <h3>O que transcende o negócio.</h3>
+                <p style="color: var(--text-muted); margin-top: 1rem; margin-bottom: 2rem;">A visão além do faturamento.
+                    A visão que vem de dentro, e os dados que mostram o que o olho não vê.</p>
+                <div
+                    style="border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: rgba(201,168,76,0.03);">
+                    <img src="https://i.ibb.co/5xhDDcwT/espiritoelyon.png" alt="Espírito - Visão e Propósito"
+                        style="width: 100%; height: auto; object-fit: contain; border-radius: 8px; filter: none; margin: 0; display: block;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="fade-in">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Empresas Transformadas</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Atendimento Ativo</p>
+            </div>
+            <div class="stat-item">
+                <h3>7</h3>
+                <p>Dias pro 1º Resultado</p>
+            </div>
+            <div class="stat-item">
+                <h3>100%</h3>
+                <p>Projetos Acompanhados</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="clientes" class="section-padding container fade-in">
+        <span class="subtitle" style="text-align: center;">Clientes</span>
+        <h2 style="text-align: center;">Depoimentos que nos movem.</h2>
+
+        <div class="grid-2" style="margin-top: 4rem;">
+            <div class="card">
+                <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 2rem; color: var(--text-main);">
+                    "Finalmente um atendimento que não falha às 23h de domingo. Meus clientes perceberam, e meu
+                    faturamento também."</p>
+                <div>
+                    <h5 style="color: var(--accent-gold);">Marcos Nakamura</h5>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">PROPRIETÁRIO — NAKAZUMY SUSHI
+                        (SANTOS/SP)</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 2rem; color: var(--text-main);">"Eles
+                    entenderam a alma do meu negócio antes de falar em tecnologia. Isso é raro. Muito raro."</p>
+                <div>
+                    <h5 style="color: var(--accent-gold);">Cliente Elyon Nexus</h5>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">EMPREENDEDOR, BRASIL</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 2rem; color: var(--text-main);">
+                    "Recuperamos clientes que achávamos perdidos. Os dados que já tínhamos viraram receita, sem aumentar
+                    o custo de aquisição."</p>
+                <div>
+                    <h5 style="color: var(--accent-gold);">Cliente Elyon Nexus</h5>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">GESTORA COMERCIAL, BRASIL</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <p style="font-size: 1.2rem; font-style: italic; margin-bottom: 2rem; color: var(--text-main);">"Não
+                    comprei uma ferramenta. Ganhei um parceiro que pensa no meu negócio como se fosse o dele."</p>
+                <div>
+                    <h5 style="color: var(--accent-gold);">Cliente Elyon Nexus</h5>
+                    <span style="font-size: 0.85rem; color: var(--text-muted);">FUNDADOR, BRASIL</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="section-padding container fade-in" style="border-top: 1px solid var(--border);">
+        <div class="grid-2">
+            <div>
+                <span class="subtitle">A Essência</span>
+                <div class="about-text">
+                    <h2>Por que a Elyon?</h2>
+                    <p>"Elyon" significa O Altíssimo. Não escolhemos esse nome por estética. Escolhemos porque ele nos
+                        lembra, todos os dias, do padrão que não negociamos.</p>
+                    <p>Negócios verdadeiramente grandes não se constroem sobre o que está na moda. Constroem-se sobre o
+                        que permanece quando a moda passa.</p>
+
+                    <div class="founder-box">
+                        <img src="https://elyonnexus.shop/assets/images/founder.png" alt="Kleber - Founder"
+                            onerror="this.src='https://ui-avatars.com/api/?name=Kleber&background=c9a84c&color=0D0C0F'">
+                        <div>
+                            <h4 style="font-size: 1rem; color: var(--text-main);">KLEBER</h4>
+                            <span style="font-size: 0.85rem; color: var(--accent-gold);">FOUNDER ELYON</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <span class="subtitle">Propósito</span>
+                <div class="about-text">
+                    <h2>Por que existimos?</h2>
+                    <p>Devolver o que foi tomado. Seu tempo. Sua clareza. Seu propósito.</p>
+                    <p>Tem um momento em que você olha para o que construiu e percebe que virou prisioneiro da própria
+                        criação. O negócio cresceu. Mas você não está mais no comando. <strong>A operação está.</strong>
+                    </p>
+                    <p>A Elyon Nexus nasceu para construir a ordem que te devolve ao que importa:</p>
+                    <p style="color: var(--accent-gold); font-weight: 500;">liderar com visão, crescer com intenção, e
+                        construir algo que o tempo não destrói.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container fade-in" style="padding-bottom: 6rem;">
+        <div class="grid-2">
+            <div>
+                <img src="https://elyonnexus.shop/images/ai-abstract.png" alt="Fluxo de Dados Abstrato Elyon"
+                    onerror="this.src='https://i.ibb.co/Fb5Zxt13/bff61f1a19656ba0cac0c6c0d8be965b.webp'"
+                    style="width: 100%; border-radius: var(--radius); border: 1px solid var(--border);">
+                <blockquote
+                    style="margin-top: 2rem; border-left: 2px solid var(--accent-gold); padding-left: 1.5rem; color: var(--text-main); font-style: italic;">
+                    "Você já tem o mais difícil: a visão.<br>A Inteligência Artificial é o que faz ela escalar."<br>
+                    <span
+                        style="display: block; margin-top: 0.5rem; font-size: 0.85rem; font-style: normal; color: var(--text-muted);">—
+                        Filosofia Elyon Nexus</span>
+                </blockquote>
+            </div>
+            <div class="about-text">
+                <h2>Não adicionamos IA ao seu negócio.<br><span class="text-gradient">Redesenhamos ele.</span></h2>
+                <p>A maioria das empresas adiciona IA como se fosse um acessório. Coloca por cima do que já existe e
+                    espera milagre.</p>
+                <h5 style="font-size: 1.2rem; color: var(--accent-gold); margin: 1.5rem 0 1rem;">Nós redesenhamos.</h5>
+                <p>Cada processo, cada ponto de contato com o seu cliente, cada decisão que hoje depende de você
+                    repensada com inteligência artificial no centro. Não para substituir o que é humano, mas para
+                    multiplicar o que só você tem.</p>
+
+                <div class="philosophy-list">
+                    <span class="tag">Agentes Autônomos</span>
+                    <span class="tag">Automação de Processos</span>
+                    <span class="tag">Análise de Dados</span>
+                    <span class="tag">Sistemas Multi-agente</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding container fade-in" style="border-top: 1px solid var(--border);">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <h2>Quais são os valores que nos guiam?</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <img src="https://framerusercontent.com/images/E0nlfxwQD5Ro79vVl64QrWjNdE.png" alt="Curiosidade">
+                <h3>Curiosidade</h3>
+            </div>
+            <div class="value-card">
+                <img src="https://framerusercontent.com/images/tQmYAatSf0f44ppWQO0sxXrvIfs.png" alt="Capricho">
+                <h3>Capricho</h3>
+            </div>
+            <div class="value-card">
+                <img src="https://framerusercontent.com/images/koOCZxRDQE8fn2PH8SJQ0PgIT4.png" alt="Consciência">
+                <h3>Consciência</h3>
+            </div>
+            <div class="value-card">
+                <img src="https://framerusercontent.com/images/K8WtQ1B0X2lE2EuTjnJoEoLFdQ.png" alt="Criatividade">
+                <h3>Criatividade</h3>
+            </div>
+            <div class="value-card">
+                <img src="https://framerusercontent.com/images/oQPgiizGzD6WefpvhtnBFcbYc.png" alt="Comunicação">
+                <h3>Comunicação</h3>
+            </div>
+            <div class="value-card">
+                <img src="https://framerusercontent.com/images/Xm2mG2QeteTlEthKIZLaLySDA.png" alt="Coragem">
+                <h3>Coragem</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section-padding container fade-in" style="border-top: 1px solid var(--border);">
+        <div class="grid-2">
+            <div>
+                <span class="subtitle">FAQ</span>
+                <h2>Perguntas frequentes</h2>
+                <p style="color: var(--text-muted); margin-top: 1rem;">As mesmas dúvidas que nossos melhores clientes
+                    tinham antes de começar.</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Qual o prazo médio para ter um agente funcionando?
+                        <i class="ph ph-minus icon"></i>
+                    </button>
+                    <div class="faq-answer" style="max-height: 200px;">
+                        <p>Os primeiros resultados aparecem em até 30 dias. Trabalhamos com entrega progressiva: o
+                            agente já opera e aprende desde a primeira semana. Você não espera tudo pronto para começar
+                            a ver valor.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Preciso ter conhecimento técnico?
+                        <i class="ph ph-plus icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Não. Nós cuidamos de toda a infraestrutura técnica. Sua única preocupação será passar a visão
+                            e os valores da sua marca para que possamos construir o sistema ideal.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Como garantem que o agente vai ter a alma da minha marca?
+                        <i class="ph ph-plus icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Através da nossa dimensão "Alma". Realizamos um mapeamento profundo do seu tom de voz,
+                            princípios e histórico de atendimento antes de treinar qualquer modelo de IA.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Vocês atendem empresas de todos os setores?
+                        <i class="ph ph-plus icon"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Sim. A inteligência artificial é adaptável. O que importa é se o seu negócio possui gargalos
+                            de atendimento, dados mal explorados ou processos que precisam de escala.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container fade-in">
+        <div class="cta-section">
+            <span class="subtitle" style="color: var(--text-main);">O próximo passo é seu.</span>
+            <h2>O negócio que você imaginou quando tudo começou.<br><span class="text-gradient">Ainda é possível.</span>
+            </h2>
+            <p style="color: var(--text-main); font-size: 1.2rem; margin: 2rem 0; opacity: 0.9;">Um projeto. Trinta
+                dias.<br>Uma operação que finalmente trabalha por você.</p>
+
+            <div class="hero-btns" style="margin-top: 2rem;">
+                <a href="https://wa.me/556181836313?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20iniciar%20um%20projeto."
+                    target="_blank" class="btn btn-primary">
+                    INICIAR UM PROJETO
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container fade-in">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="https://elyonnexus.shop/logo.png" alt="Elyon Nexus"
+                    style="height: 30px; margin-bottom: 1.5rem;">
+                <p style="color: var(--text-muted); max-width: 300px;">ELYON NEXUS<br>Construindo o que o tempo não
+                    destrói.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="#sobre">Por que existimos</a></li>
+                    <li><a href="#servicos">Soluções</a></li>
+                    <li><a href="#clientes">Depoimentos</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Conexões</h4>
+                <ul>
+                    <li><a href="mailto:contato@elyonnexus.com.br">contato@elyonnexus.com.br</a></li>
+                    <li><a href="https://wa.me/556181836313" target="_blank">WhatsApp</a></li>
+                    <li><a href="https://www.instagram.com/elyon_nexus" target="_blank">Instagram</a></li>
+                    <li><a href="https://br.linkedin.com/in/elyon-nexus-8ab417343" target="_blank">LinkedIn</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>&copy; 2026 Elyon Nexus. Todos os direitos reservados.</span>
+            <span>CNPJ 64.308.632/0001-08 | Brasília, Brasil</span>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Accordion Logic
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const icon = button.querySelector('.icon');
+
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    if (item !== answer) {
+                        item.style.maxHeight = null;
+                        item.previousElementSibling.querySelector('.icon').classList.replace('ph-minus', 'ph-plus');
+                    }
+                });
+
+                if (answer.style.maxHeight) {
+                    answer.style.maxHeight = null;
+                    icon.classList.replace('ph-minus', 'ph-plus');
+                } else {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    icon.classList.replace('ph-plus', 'ph-minus');
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Hero Carousel
+        (function () {
+            const track = document.getElementById('carouselTrack');
+            const slides = track ? track.querySelectorAll('.carousel-slide') : [];
+            const dotsContainer = document.getElementById('carouselDots');
+            const btnPrev = document.getElementById('carouselPrev');
+            const btnNext = document.getElementById('carouselNext');
+            if (!track || slides.length === 0) return;
+
+            let current = 0;
+            let autoPlay;
+
+            // Build dots
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+                dot.addEventListener('click', () => goTo(i));
+                dotsContainer.appendChild(dot);
+            });
+
+            function goTo(index) {
+                current = (index + slides.length) % slides.length;
+                track.style.transform = `translateX(-${current * 100}%)`;
+                dotsContainer.querySelectorAll('.carousel-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === current);
+                });
+            }
+
+            btnPrev.addEventListener('click', () => { goTo(current - 1); resetAutoPlay(); });
+            btnNext.addEventListener('click', () => { goTo(current + 1); resetAutoPlay(); });
+
+            function startAutoPlay() {
+                autoPlay = setInterval(() => goTo(current + 1), 4000);
+            }
+            function resetAutoPlay() {
+                clearInterval(autoPlay);
+                startAutoPlay();
+            }
+
+            // Pause on hover
+            track.closest('.hero-carousel').addEventListener('mouseenter', () => clearInterval(autoPlay));
+            track.closest('.hero-carousel').addEventListener('mouseleave', startAutoPlay);
+
+            startAutoPlay();
+        })();
+
+        // Mobile Menu Toggler
+        document.querySelector('.mobile-menu-btn').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.width = '100%';
+                navLinks.style.background = 'rgba(13, 12, 15, 0.98)';
+                navLinks.style.padding = '2rem';
+                navLinks.style.borderBottom = '1px solid var(--border)';
+            }
+        });
+    </script>
+</body>
+
+</html>
